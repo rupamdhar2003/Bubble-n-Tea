@@ -1,0 +1,28 @@
+.menu-hero {
+  position: relative;
+  padding: 9rem 0 4.5rem;
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 0%, rgba(232, 165, 122, 0.35) 0%, transparent 60%),
+    var(--ink);
+  color: var(--paper-warm);
+  overflow: hidden;
+}
+.menu-hero__lantern {
+  position: absolute;
+  top: -120px;
+  left: -120px;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(194, 65, 12, 0.28) 0%, transparent 70%);
+  pointer-events: none;
+}
+.menu-hero__title {
+  color: var(--paper-warm);
+  margin-top: 1.4rem;
+  margin-bottom: 1.4rem;
+}
+.menu-hero .menu-hero__lead {
+  color: rgba(245, 230, 211, 0.88);
+  max-width: 620px;
+}

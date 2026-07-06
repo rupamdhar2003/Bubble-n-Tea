@@ -1,0 +1,10 @@
+.about-cta {
+  background: var(--paper-warm);
+  text-align: center;
+}
+.about-cta__buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}

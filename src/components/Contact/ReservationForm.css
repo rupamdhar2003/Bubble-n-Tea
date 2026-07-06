@@ -1,0 +1,70 @@
+.contact-form-wrap {
+  background: #FFFBF3;
+  border-radius: var(--radius-xl);
+  padding: clamp(2rem, 4vw, 3rem);
+  border: 1px solid rgba(43, 24, 16, 0.08);
+}
+
+.contact-form-head { margin-bottom: 2rem; }
+.contact-form-head h2 { margin-top: 1rem; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+.form-row--3 { grid-template-columns: 1fr 1fr 1fr; }
+
+@media (max-width: 640px) {
+  .form-row, .form-row--3 { grid-template-columns: 1fr; }
+}
+
+.field__error {
+  font-size: 0.78rem;
+  color: #A0432C;
+  font-weight: 500;
+  margin-top: 0.2rem;
+}
+
+.field label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.occasion-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+.occasion {
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--paper-warm);
+  border: 1.5px solid rgba(43, 24, 16, 0.12);
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 180ms var(--ease);
+}
+.occasion:hover { border-color: var(--ink); color: var(--ink); }
+.occasion.is-active {
+  background: var(--amber);
+  color: var(--paper-warm);
+  border-color: var(--amber);
+}
+
+.contact-form__submit { align-self: flex-start; margin-top: 0.5rem; }
+.contact-form__fineprint {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  margin-top: 0.4rem;
+}

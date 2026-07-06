@@ -1,0 +1,93 @@
+.visit { background: var(--paper-warm); }
+
+.visit__card {
+  background: var(--ink);
+  color: var(--paper-warm);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  position: relative;
+}
+.visit__card::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 165, 122, 0.28) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.visit__copy {
+  padding: clamp(2.5rem, 5vw, 4.5rem);
+  position: relative;
+  z-index: 2;
+}
+.visit__copy h2 {
+  color: var(--paper-warm);
+  margin-top: 1rem;
+  margin-bottom: 1.4rem;
+}
+.visit__copy .lead { color: rgba(245, 230, 211, 0.8); margin-bottom: 2.2rem; }
+
+.visit__details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-bottom: 2.4rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(245, 230, 211, 0.15);
+}
+.visit__details > div {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.visit__details svg {
+  color: var(--amber-light);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.visit__details strong {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.2rem;
+}
+.visit__details p {
+  font-size: 0.95rem;
+  color: rgba(245, 230, 211, 0.85);
+  line-height: 1.5;
+}
+.visit__details a:hover { color: var(--amber-light); }
+
+.visit__cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+.visit__cta .btn--ghost {
+  color: var(--paper-warm);
+  border-color: rgba(245, 230, 211, 0.4);
+}
+.visit__cta .btn--ghost:hover {
+  background: var(--paper-warm);
+  color: var(--ink);
+}
+
+.visit__map {
+  background: var(--paper-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.map-motif { width: 100%; max-width: 360px; }
+
+@media (max-width: 880px) {
+  .visit__card { grid-template-columns: 1fr; }
+}

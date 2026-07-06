@@ -1,0 +1,70 @@
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6rem;
+  margin-top: 3rem;
+}
+
+.quote-card {
+  background: var(--paper-warm);
+  border-radius: var(--radius-lg);
+  padding: 2.2rem 1.8rem 1.6rem;
+  position: relative;
+  border: 1px solid rgba(43, 24, 16, 0.06);
+  transition: all 300ms var(--ease);
+}
+.quote-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(26, 15, 8, 0.1);
+}
+
+.quote-card__mark { color: var(--amber); opacity: 0.35; margin-bottom: 0.8rem; }
+
+.quote-card blockquote {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink);
+  margin: 0 0 1.6rem 0;
+  letter-spacing: -0.01em;
+}
+
+.quote-card figcaption {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(43, 24, 16, 0.08);
+}
+.quote-card__avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--amber);
+  color: var(--paper-warm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.quote-card figcaption strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+.quote-card figcaption span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+.quote-card figcaption span svg { color: var(--amber); }
+
+@media (max-width: 880px) {
+  .testimonials__grid { grid-template-columns: 1fr; gap: 1.2rem; }
+}

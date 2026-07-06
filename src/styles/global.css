@@ -1,0 +1,391 @@
+/* ============================================================
+   BUBBLE N TEA — DESIGN SYSTEM
+   Autumn evening in an Asian cafe
+   ============================================================ */
+
+:root {
+  /* — Palette — */
+  --ink: #1A0F08;            /* deep mocha — almost black */
+  --ink-soft: #2B1810;       /* warm charcoal */
+  --paper: #F5E6D3;          /* cream — washi paper */
+  --paper-warm: #FAF3E7;     /* parchment */
+  --paper-deep: #EBD7BC;     /* aged paper */
+
+  --amber: #C2410C;          /* persimmon / lantern fire */
+  --amber-light: #E8A57A;    /* warm peach glow */
+  --amber-deep: #8B2D08;     /* burnt umber */
+  --gold: #D4A574;           /* late-afternoon sun */
+  --gold-soft: #E8C89C;      /* tan */
+
+  --jade: #2D4A3E;           /* deep matcha / pine */
+  --jade-light: #5A7A6A;     /* moss */
+  --rust: #A0522D;           /* sienna */
+  --rose: #B85450;           /* clay rose */
+
+  --veg: #4A7C59;
+  --non-veg: #A0432C;
+
+  /* — Typography — */
+  --font-display: 'Fraunces', 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-script: 'Caveat', cursive;
+
+  /* — Scale — */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-xl: 36px;
+  --radius-pill: 999px;
+
+  /* — Layout — */
+  --container: 1240px;
+  --container-narrow: 880px;
+
+  /* — Effects — */
+  --shadow-sm: 0 2px 8px rgba(26, 15, 8, 0.08);
+  --shadow-md: 0 8px 24px rgba(26, 15, 8, 0.12);
+  --shadow-lg: 0 20px 50px rgba(26, 15, 8, 0.18);
+  --shadow-glow: 0 0 60px rgba(232, 165, 122, 0.45);
+
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+  --z-nav: 50;
+  --z-overlay: 100;
+  --z-modal: 200;
+}
+
+/* ============================================================
+   RESET
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html, body { height: 100%; }
+body {
+  background: var(--paper-warm);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* very subtle paper grain via inline SVG noise — no blend mode, no repaints */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.45'/></svg>");
+  opacity: 0.08;
+}
+
+img, picture, svg, video { display: block; max-width: 100%; }
+button { background: none; border: none; cursor: pointer; font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+input, textarea, select { font: inherit; color: inherit; }
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+h1 { font-size: clamp(2.5rem, 7vw, 5.5rem); font-weight: 400; }
+h2 { font-size: clamp(2rem, 4.5vw, 3.5rem); font-weight: 500; }
+h3 { font-size: clamp(1.4rem, 2.5vw, 1.9rem); font-weight: 500; }
+h4 { font-size: clamp(1.1rem, 1.8vw, 1.3rem); font-weight: 600; }
+
+.script {
+  font-family: var(--font-script);
+  font-weight: 600;
+  font-style: italic;
+  color: var(--amber);
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.lead {
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* ============================================================
+   LAYOUT HELPERS
+   ============================================================ */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+  position: relative;
+  z-index: 2;
+}
+.container--narrow { max-width: var(--container-narrow); }
+
+.section {
+  padding: clamp(4rem, 9vw, 8rem) 0;
+  position: relative;
+}
+
+.section--ink {
+  background: var(--ink);
+  color: var(--paper-warm);
+}
+.section--ink h1,
+.section--ink h2,
+.section--ink h3,
+.section--ink h4 { color: var(--paper-warm); }
+
+.section--paper-deep { background: var(--paper-deep); }
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.6rem;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  transition: all 220ms var(--ease);
+  cursor: pointer;
+  position: relative;
+  white-space: nowrap;
+}
+
+.btn--primary {
+  background: var(--ink);
+  color: var(--paper-warm);
+  box-shadow: 0 4px 14px rgba(26, 15, 8, 0.25);
+}
+.btn--primary:hover {
+  background: var(--amber);
+  color: var(--paper-warm);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(194, 65, 12, 0.35);
+}
+
+.btn--amber {
+  background: var(--amber);
+  color: var(--paper-warm);
+  box-shadow: 0 4px 14px rgba(194, 65, 12, 0.3);
+}
+.btn--amber:hover {
+  background: var(--amber-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(139, 45, 8, 0.4);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid currentColor;
+}
+.btn--ghost:hover {
+  background: var(--ink);
+  color: var(--paper-warm);
+  transform: translateY(-2px);
+}
+
+.btn--ghost-light {
+  background: transparent;
+  color: var(--paper-warm);
+  border: 1.5px solid rgba(245, 230, 211, 0.4);
+}
+.btn--ghost-light:hover {
+  background: var(--paper-warm);
+  color: var(--ink);
+  border-color: var(--paper-warm);
+}
+
+.btn--lg { padding: 1.1rem 1.9rem; font-size: 1rem; }
+
+/* ============================================================
+   ATMOSPHERIC BACKGROUNDS — Asian dusk
+   ============================================================ */
+.dusk-bg {
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 0%, rgba(232, 165, 122, 0.28) 0%, transparent 65%),
+    linear-gradient(180deg, var(--paper-warm) 0%, var(--paper-deep) 100%);
+}
+
+.evening-bg {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 100%, rgba(212, 165, 116, 0.18) 0%, transparent 70%),
+    radial-gradient(circle at 85% 20%, rgba(232, 165, 122, 0.12) 0%, transparent 50%),
+    var(--ink);
+  color: var(--paper-warm);
+}
+
+/* ============================================================
+   FORMS
+   ============================================================ */
+.field { display: flex; flex-direction: column; gap: 0.4rem; }
+.field label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.input, .select, .textarea {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1.5px solid rgba(43, 24, 16, 0.15);
+  border-radius: var(--radius-sm);
+  background: var(--paper-warm);
+  font-size: 1rem;
+  transition: all 180ms var(--ease);
+  color: var(--ink);
+}
+.input:focus, .select:focus, .textarea:focus {
+  outline: none;
+  border-color: var(--amber);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(232, 165, 122, 0.18);
+}
+.textarea { resize: vertical; min-height: 110px; font-family: var(--font-body); }
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.card {
+  background: var(--paper-warm);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  transition: all 280ms var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ============================================================
+   ACCESSIBILITY & MOTION
+   ============================================================ */
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   VEG / NON-VEG MARKER (India-standard)
+   ============================================================ */
+.veg-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.veg-mark::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.veg-mark--veg { color: var(--veg); }
+.veg-mark--nonveg { color: var(--non-veg); }
+
+/* ============================================================
+   SHARED SECTION HEADER
+   ============================================================ */
+.section-head {
+  max-width: 700px;
+  margin-bottom: 4rem;
+}
+.section-head--center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+.section-head h2 {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+.brush-divider {
+  display: block;
+  height: 4px;
+  width: 60px;
+  background: var(--amber);
+  border-radius: 4px;
+  margin: 1rem 0;
+}
+.brush-divider--center { margin: 1.5rem auto; }
+
+.grid { display: grid; }
+.flex { display: flex; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-4 { gap: 1rem; }
+.gap-6 { gap: 1.5rem; }
+
+.text-center { text-align: center; }
+.text-amber { color: var(--amber); }
+.text-soft { color: var(--ink-soft); }
+
+@keyframes float-up {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 0.7; }
+  100% { transform: translateY(-60px); opacity: 0; }
+}
+
+@keyframes lantern-glow {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+
+@keyframes scroll-x {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}

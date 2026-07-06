@@ -1,0 +1,30 @@
+.ribbon {
+  background: var(--ink);
+  color: var(--paper-warm);
+  padding: 1.6rem 0;
+  overflow: hidden;
+  border-top: 1px solid rgba(212, 165, 116, 0.2);
+  border-bottom: 1px solid rgba(212, 165, 116, 0.2);
+}
+.ribbon__track {
+  display: flex;
+  width: max-content;
+  animation: scroll-x 40s linear infinite;
+}
+.ribbon__group {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
+  flex-shrink: 0;
+}
+.ribbon__word {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--paper-warm);
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+.ribbon__dot { color: var(--amber); font-size: 1.2rem; }

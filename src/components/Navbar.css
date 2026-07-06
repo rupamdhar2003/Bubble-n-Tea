@@ -1,0 +1,152 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav);
+  padding: 1rem 0;
+  transition: all 300ms var(--ease);
+  background: transparent;
+}
+
+.nav--scrolled {
+  background: #FAF3E7;
+  box-shadow: 0 2px 20px rgba(26, 15, 8, 0.06);
+  /* Padding stays the same as default — changing it on scroll caused the
+     sticky menu-bar below to "shake" up/down by ~14px on mobile every time
+     the navbar crossed its scroll threshold. */
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.nav__brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: opacity 200ms var(--ease);
+}
+.nav__brand:hover { opacity: 0.8; }
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+}
+
+.nav__link {
+  position: relative;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  padding: 0.5rem 0;
+  transition: color 180ms var(--ease);
+  cursor: pointer;
+}
+.nav__link::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--amber);
+  border-radius: 2px;
+  transition: all 240ms var(--ease);
+  transform: translateX(-50%);
+}
+.nav__link:hover { color: var(--ink); }
+.nav__link:hover::after,
+.nav__link--active::after { width: 22px; }
+.nav__link--active { color: var(--ink); }
+
+.nav__cta { display: flex; align-items: center; }
+.nav__cta .btn { padding: 0.7rem 1.3rem; font-size: 0.9rem; }
+
+.nav__toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper-warm);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 220ms var(--ease);
+}
+.nav__toggle:hover { background: var(--amber); }
+
+/* ============================================================
+   ON DARK HERO — readability variant for non-Home pages
+   (only while the navbar is still transparent / not scrolled)
+   ============================================================ */
+.nav--on-dark .nav__link { color: rgba(245, 230, 211, 0.7); }
+.nav--on-dark .nav__link:hover,
+.nav--on-dark .nav__link--active { color: var(--paper-warm); }
+.nav--on-dark .nav__link::after { background: var(--amber-light); }
+
+.nav--on-dark .nav__cta .btn--primary {
+  background: var(--paper-warm);
+  color: var(--ink);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.nav--on-dark .nav__cta .btn--primary:hover {
+  background: var(--amber);
+  color: var(--paper-warm);
+}
+
+.nav--on-dark .nav__toggle {
+  background: var(--paper-warm);
+  color: var(--ink);
+}
+.nav--on-dark .nav__toggle:hover {
+  background: var(--amber);
+  color: var(--paper-warm);
+}
+
+.nav__mobile {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--paper-warm);
+  border-top: 1px solid rgba(43, 24, 16, 0.08);
+  box-shadow: 0 20px 40px rgba(26, 15, 8, 0.1);
+  padding: 2rem clamp(1.25rem, 4vw, 2.5rem);
+  animation: slideDown 280ms var(--ease-out);
+}
+.nav__mobile-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.nav__mobile-link {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 500;
+  color: var(--ink);
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(43, 24, 16, 0.06);
+  cursor: pointer;
+  transition: color 180ms var(--ease);
+}
+.nav__mobile-link:hover,
+.nav__mobile-link.is-active {
+  color: var(--amber);
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 880px) {
+  .nav__links, .nav__cta { display: none; }
+  .nav__toggle { display: inline-flex; }
+}

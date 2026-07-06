@@ -1,0 +1,101 @@
+.bestsellers__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.8rem;
+}
+
+.best-card {
+  background: var(--paper-warm);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 320ms var(--ease);
+  border: 1px solid rgba(43, 24, 16, 0.06);
+}
+.best-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 50px rgba(26, 15, 8, 0.18);
+  border-color: rgba(194, 65, 12, 0.25);
+}
+
+.best-card__art {
+  aspect-ratio: 4 / 3;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.best-card__art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(0,0,0,0.3) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.best-art {
+  width: 60%;
+  height: 60%;
+  transition: transform 400ms var(--ease);
+}
+.best-card:hover .best-art { transform: scale(1.06) rotate(-2deg); }
+
+.best-card__tag {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: rgba(26, 15, 8, 0.85);
+  backdrop-filter: blur(8px);
+  color: var(--paper-warm);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-pill);
+  z-index: 2;
+}
+
+.best-card__body { padding: 1.4rem 1.4rem 1.5rem; }
+.best-card__body h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+  letter-spacing: -0.01em;
+}
+.best-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.best-card__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.best-card__meta span svg { color: var(--amber); }
+
+.best-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--amber);
+  cursor: pointer;
+  transition: gap 200ms var(--ease);
+}
+.best-card__link:hover { gap: 0.55rem; }
+
+.bestsellers__cta { display: flex; justify-content: center; margin-top: 3rem; }
+
+@media (max-width: 880px) {
+  .bestsellers__grid { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+}
+@media (max-width: 560px) {
+  .bestsellers__grid { grid-template-columns: 1fr; }
+}

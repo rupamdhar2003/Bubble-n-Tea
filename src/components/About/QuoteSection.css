@@ -1,0 +1,21 @@
+.about-quote {
+  padding: clamp(4rem, 8vw, 7rem) 0;
+  background: var(--paper-warm);
+  text-align: center;
+}
+.about-quote__mark {
+  color: var(--amber);
+  opacity: 0.4;
+  margin: 0 auto 1.5rem;
+}
+.about-quote blockquote {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  font-style: italic;
+}
+.about-quote figcaption { margin-top: 2rem; }
+.about-quote figcaption .script { font-size: 1.8rem; }

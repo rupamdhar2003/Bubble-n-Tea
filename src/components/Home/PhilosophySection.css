@@ -1,0 +1,68 @@
+.philosophy {
+  position: relative;
+  overflow: hidden;
+}
+.philosophy__lantern {
+  position: absolute;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.philosophy__lantern--1 {
+  top: 10%;
+  left: -150px;
+  background: radial-gradient(circle, rgba(212, 165, 116, 0.3) 0%, transparent 70%);
+}
+.philosophy__lantern--2 {
+  bottom: 0;
+  right: -150px;
+  background: radial-gradient(circle, rgba(194, 65, 12, 0.28) 0%, transparent 70%);
+}
+
+.philosophy__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.2rem;
+  margin-top: 3rem;
+}
+
+.pillar {
+  text-align: center;
+  padding: 2.2rem 1.4rem;
+  border: 1px solid rgba(212, 165, 116, 0.18);
+  border-radius: var(--radius-lg);
+  background: rgba(245, 230, 211, 0.04);
+  transition: all 320ms var(--ease);
+}
+.pillar:hover {
+  background: rgba(245, 230, 211, 0.08);
+  border-color: rgba(212, 165, 116, 0.4);
+  transform: translateY(-4px);
+}
+
+.pillar__char {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--gold);
+  margin-bottom: 1.4rem;
+  text-shadow: 0 0 30px rgba(212, 165, 116, 0.4);
+}
+
+.pillar h3 {
+  color: var(--paper-warm);
+  margin-bottom: 0.8rem;
+  font-weight: 500;
+}
+.pillar p {
+  color: rgba(245, 230, 211, 0.7);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.philosophy__cta { display: flex; justify-content: center; margin-top: 3.5rem; }
+
+@media (max-width: 760px) {
+  .philosophy__grid { grid-template-columns: 1fr; gap: 1.4rem; }
+}
